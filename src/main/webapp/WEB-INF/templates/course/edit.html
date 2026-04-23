@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Cập Nhật Khóa Học</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <h2>Cập Nhật Khóa Học: <span th:text="${course.name}"></span></h2>
+
+    <form th:action="@{/course/update}" th:object="${course}" method="post" style="max-width: 600px; margin-top: 20px;">
+        <!-- Hidden fields for data we don't want to change but need to keep -->
+        <input type="hidden" th:field="*{id}">
+        
+        <div class="form-group">
+            <label for="tuitionFee">Học Phí (VNĐ):</label>
+            <input type="number" id="tuitionFee" th:field="*{tuitionFee}" class="form-control" required min="0" step="1000">
+        </div>
+        
+        <div class="form-group">
+            <label for="startDate">Ngày Khai Giảng:</label>
+            <input type="date" id="startDate" th:field="*{startDate}" class="form-control" required>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn">Lưu Thay Đổi</button>
+            <a th:href="@{/course/list}" class="btn-back" style="margin-top: 0; margin-left: 10px; background-color: #95a5a6;">Hủy bỏ</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
